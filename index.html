@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUCIN DUEL - MODE LDR 💔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui;background:#0a0a1a;color:#fff;min-height:100vh;background:linear-gradient(180deg,#1a0533,#3b0a4a,#0a0a1a)}
+.wrap{max-width:480px;margin:auto;padding:16px}.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:20px;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+h1{text-align:center;font-size:36px;margin:8px 0 0;background:linear-gradient(90deg,#a78bfa,#ff4d6d,#ffb3c1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;opacity:.85;font-size:14px}
+input{width:100%;padding:14px;border-radius:14px;border:none;outline:none;background:#fff;color:#111;font-size:16px;margin-top:10px}
+button{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn-pink{background:linear-gradient(90deg,#7c3aed,#ff4d6d);color:#fff}.btn-white{background:#fff;color:#111}.btn-ghost{background:transparent;color:#fff;border:1px solid #fff}
+.qcat{display:inline-block;background:#7c3aed;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:800}
+.qtext{font-size:23px;line-height:1.4;font-weight:800;margin:14px 0}
+.score{display:flex;gap:10px}.score div{flex:1;background:rgba(0,0,0,.35);border-radius:16px;padding:12px;text-align:center}.score b{font-size:22px}
+.badge{font-size:13px;background:#ffd60a;color:#111;padding:4px 10px;border-radius:99px;font-weight:800}
+.opt{padding:14px;background:#fff;color:#111;border-radius:14px;margin-top:10px;cursor:pointer;font-weight:700}
+.hidden{display:none}.center{text-align:center}.emoji{font-size:60px}.roomcode{font-size:42px;letter-spacing:6px;font-weight:900;text-align:center;background:#fff;color:#7c3aed;border-radius:16px;padding:10px}
+.kangen{font-size:13px;background:rgba(255,77,109,.2);border:1px dashed #ff4d6d;padding:10px;border-radius:12px;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>BUCIN DUEL 💔</h1><p class="sub">MODE LDR • Jauh di mata, dekat di hati</p>
+<div class="kangen center">✈️ Jarak kalian: <b id="jarakTxt">??? KM</b> • Kangen Level: <b>PARAH</b> 🔥</div>
+
+<div id="menu" class="card">
+<input id="nama" placeholder="Nama kamu">
+<input id="kota" placeholder="Kota kamu, misal: Majalengka">
+<input id="kode" placeholder="Kode Room (kalo mau join)">
+<button class="btn-pink" onclick="buatRoom()">✨ BUAT ROOM LDR</button>
+<button class="btn-white" onclick="joinRoom()">🎮 JOIN ROOM DOI</button>
+</div>
+
+<div id="lobby" class="card hidden center">
+<div class="emoji">💌✈️</div><p>Kode Room LDR Kamu</p><div class="roomcode" id="kodeTampil">-</div><p id="pemainList">Menunggu...</p>
+<button class="btn-pink" onclick="mulaiGame()">🚀 MULAI DUEL LDR!</button>
+<button class="btn-ghost" onclick="location.reload()">Keluar</button></div>
+
+<div id="game" class="card hidden">
+<div style="display:flex;justify-content:space-between"><span class="badge" id="rondeTxt">Ronde 1/25</span><span class="badge" id="giliranTxt">Giliran: -</span></div>
+<div class="score" style="margin-top:12px"><div><div id="nama1">P1</div><b id="skor1">0</b><div style="font-size:11px">💔 Kangen Poin</div></div><div><div id="nama2">P2</div><b id="skor2">0</b><div style="font-size:11px">💔 Kangen Poin</div></div></div>
+<div class="center" style="margin-top:12px"><span class="qcat" id="katTxt">KANGEN</span></div>
+<div class="qtext" id="soalTxt">...</div>
+<div id="pilihan"></div>
+<button class="btn-ghost" onclick="lewat()">⏭️ Gak sanggup jawab (-5)</button>
+</div>
+
+<div id="hasil" class="card hidden center">
+<div class="emoji" id="emojiHasil">🏆</div><h2 id="pemenang">-</h2><p id="pesanHasil"></p>
+<div class="score"><div><div id="hNama1"></div><b id="hSkor1"></b></div><div><div id="hNama2"></div><b id="hSkor2"></b></div></div>
+<button class="btn-pink" onclick="location.reload()">🔁 MAIN LAGI</button></div>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,set,onValue,update} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyAokKCAIxZ1VX5OPjGe4RAb2_-qgbZ5myI",authDomain:"sajalah-34cc5.firebaseapp.com",databaseURL:"https://sajalah-34cc5-default-rtdb.firebaseio.com",projectId:"sajalah-34cc5",storageBucket:"sajalah-34cc5.firebasestorage.app",messagingSenderId:"992860431078",appId:"1:992860431078:web:721b012f8af1a596d45127"};
+const app=initializeApp(firebaseConfig); const db=getDatabase(app);
+let room="", saya="", sayaNo=1, data=null;
+const SOAL=[
+["KANGEN","Kalo kangen, lu biasanya ngapain? Nangis? Stalking? Atau chat 'lagi apa?' padahal cuma kangen?"],
+["CEMBURU","Doi lagi jalan sama temen cewek/cowok, lu cemburu gak? Jujur level 1-100!"],
+["KANGEN","Berapa kali sehari lu ngecek HP cuma buat nungguin chat doi?"],
+["TRUTH LDR","Pernah gak pura-pura tidur padahal lagi nungguin doi bales chat?"],
+["DARE LDR","Kirim voice note sekarang: 'Aku kangen banget, sini peluk jauh'"],
+["SIAPA LEBIH","Siapa yang lebih sering bilang 'kangen' duluan pas LDR?"],
+["KANGEN","Kalo bisa teleport 10 detik ke doi, lu mau ngapain?"],
+["TRUTH LDR","Apa hal kecil dari doi yang paling lu kangenin? Suaranya? Ketawanya? Atau baunya?"],
+["DARE LDR","Video call doi sekarang, bilang 'aku kangen' sambil tatap mata"],
+["CEMBURU","Kalo doi bales chat lama pas LDR, apa yang lu pikirin? Selingkuh? Sibuk? Atau tidur?"],
+["KANGEN","Lagu apa yang langsung bikin lu keinget doi pas lagi jauh?"],
+["SIAPA LEBIH","Siapa yang lebih sering nangis gara-gara kangen?"],
+["TRUTH LDR","Pernah gak lu mimpiin doi terus bangun-bangun nangis karena ternyata cuma mimpi?"],
+["DARE LDR","Kirim foto terakhir di galeri lu ke doi, tanpa sensor!"],
+["KANGEN","Kalo LDR berakhir dan bisa ketemu, hal pertama yang lu lakuin apa? Peluk? Cium? Atau nangis bareng?"],
+["TRUTH LDR","Pernah kepikiran 'capek LDR' gak? Jujur!"],
+["CEMBURU","Doi gak ngabarin seharian, lu bakal spam chat atau diemin?"],
+["SIAPA LEBIH","Siapa yang lebih sering ngajak video call duluan?"],
+["DARE LDR","Kirim chat ke doi: 'Sayang, aku mau nikah sama kamu, kapan kita ketemu?'"],
+["KANGEN","Seberapa kangen lu sekarang dari 1-100? Buktikan dengan cara lu!"],
+["TRUTH LDR","Apa yang bikin lu bertahan LDR sampe sekarang?"],
+["KANGEN","Kalo doi sakit tapi lu jauh, perasaan lu gimana? Pengen terbang ke sana kan?"],
+["DARE LDR","Buat pantun LDR buat doi, harus ada kata 'jauh' dan 'kangen'"],
+["SIAPA LEBIH","Siapa yang lebih posesif pas LDR?"],
+["TRUTH LDR","Kalo ada yang deketin lu selama LDR, lu ngapain? Ceritain ke doi atau diem-diem?"],
+["KANGEN","Bayangin 1 tahun lagi kalian udah gak LDR, lu mau ngapain aja sama doi seharian?"],
+["CEMBURU","Doi foto sama orang lain, lu langsung overthinking gak?"],
+["DARE LDR","Ganti wallpaper HP lu jadi foto doi selama 1 minggu!"],
+["TRUTH LDR","Hal apa yang paling lu takutin dari LDR?"],
+["SIAPA LEBIH","Siapa yang paling susah tidur kalo belum chat-an sama doi?"],
+["KANGEN","Kalo doi bilang 'aku kangen', jantung lu gimana? Deg-degan? Meleleh?"],
+["DARE LDR","Telepon doi, bilang 'cuma mau denger suara kamu sebelum tidur'"],
+["TRUTH LDR","Pernah gak lu screenshot chat doi terus dibaca ulang pas kangen?"],
+["KANGEN","Kalo kangen level maksimal, lu mau doi ngapain?"],
+["SIAPA LEBIH","Siapa yang lebih sering bilang 'jangan selingkuh ya'?"]
+];
+window.buatRoom=async()=>{saya=document.getElementById('nama').value.trim()||"Player 1"; room=Math.random().toString(36).slice(2,6).toUpperCase(); sayaNo=1;
+await set(ref(db,'rooms/'+room),{p1:saya,p2:"Menunggu...",s1:0,s2:0,ronde:0,status:"lobby",soal:0,giliran:1});
+masukLobby(); listen();}
+window.joinRoom=async()=>{saya=document.getElementById('nama').value.trim()||"Player 2"; room=document.getElementById('kode').value.trim().toUpperCase(); if(!room) return alert("Isi kode room dulu!");
+await update(ref(db,'rooms/'+room),{p2:saya}); sayaNo=2; masukLobby(); listen();}
+function masukLobby(){document.getElementById('menu').classList.add('hidden');document.getElementById('lobby').classList.remove('hidden');document.getElementById('kodeTampil').innerText=room;}
+window.mulaiGame=async()=>{await update(ref(db,'rooms/'+room),{status:"main",ronde:1,soal:Math.floor(Math.random()*SOAL.length),giliran:1});}
+window.lewat=async()=>{let s=data.s1,s2=data.s2; if(sayaNo==1) s-=5; else s2-=5; await update(ref(db,'rooms/'+room),{s1:s,s2:s2}); nextSoal();}
+async function nextSoal(){let r=(data.ronde||1)+1; if(r>25) return await update(ref(db,'rooms/'+room),{status:"selesai"});
+await update(ref(db,'rooms/'+room),{ronde:r,soal:Math.floor(Math.random()*SOAL.length),giliran:data.giliran==1?2:1});}
+window.jawab=async(poin)=>{let s=data.s1,s2=data.s2; if(sayaNo==1) s+=poin; else s2+=poin; await update(ref(db,'rooms/'+room),{s1:s,s2:s2}); nextSoal();}
+function listen(){onValue(ref(db,'rooms/'+room),(snap)=>{data=snap.val(); if(!data) return;
+document.getElementById('pemainList').innerText=(data.p1||"")+" 💔 "+(data.p2||"");
+if(data.status=="main"){document.getElementById('lobby').classList.add('hidden');document.getElementById('game').classList.remove('hidden');
+document.getElementById('nama1').innerText=data.p1;document.getElementById('nama2').innerText=data.p2;
+document.getElementById('skor1').innerText=data.s1;document.getElementById('skor2').innerText=data.s2;
+document.getElementById('rondeTxt').innerText="Ronde "+data.ronde+"/25";
+document.getElementById('giliranTxt').innerText="Giliran: "+(data.giliran==1?data.p1:data.p2);
+let q=SOAL[data.soal%SOAL.length]; document.getElementById('katTxt').innerText=q[0]; document.getElementById('soalTxt').innerText=q[1];
+let pil=document.getElementById('pilihan'); pil.innerHTML="";
+if(q[0].includes("SIAPA")){pil.innerHTML=`<div class="opt" onclick="jawab(10)">👉 ${data.p1} yang lebih!</div><div class="opt" onclick="jawab(0)">👉 ${data.p2} yang lebih!</div><div class="opt" onclick="jawab(5)">🤝 Sama-sama bucin!</div>`;}
+else {pil.innerHTML=`<div class="opt" onclick="jawab(10)">✅ Udah jawab jujur! +10</div><div class="opt" onclick="jawab(15)">🔥 Baper parah! +15</div><div class="opt" onclick="jawab(0)">😅 Gak berani jawab...</div>`;}
+}
+if(data.status=="selesai"){document.getElementById('game').classList.add('hidden');document.getElementById('hasil').classList.remove('hidden');
+let menang=data.s1>=data.s2?data.p1:data.p2; document.getElementById('pemenang').innerText="🏆 "+menang+" PALING KANGEN!";
+document.getElementById('pesanHasil').innerText="Yang kalah harus video call 1 jam full tanpa putus ya! Jauh di mata, dekat di hati ❤️";
+document.getElementById('hNama1').innerText=data.p1;document.getElementById('hNama2').innerText=data.p2;
+document.getElementById('hSkor1').innerText=data.s1;document.getElementById('hSkor2').innerText=data.s2;}
+});}
+</script></body></html>

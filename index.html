@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BUCIN DUEL 💋🎲</title>
+<title>Duel - Kiss Card</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
@@ -8,12 +8,12 @@ body{margin:0;min-height:100vh;background:#0f0a1e;color:#fff;overflow-x:hidden}
 body:before{content:'';position:fixed;width:300px;height:300px;background:#ff4d6d;filter:blur(100px);top:-80px;left:-80px;opacity:.6;border-radius:50%}
 body:after{content:'';position:fixed;width:280px;height:280px;background:#7c3aed;filter:blur(100px);bottom:-80px;right:-80px;opacity:.6;border-radius:50%}
 .wrap{max-width:430px;margin:auto;padding:20px;position:relative;z-index:2}
-.top{text-align:center;margin:16px 0 5px}.top h1{font-size:34px;margin:0}.top h1 span{color:#ff6b8a}.top p{opacity:.7;font-size:13px}
+.top{text-align:center;margin:16px 0 5px}.top h1{font-size:32px;margin:0}.top h1 span{color:#ff6b8a}.top p{opacity:.7;font-size:13px}
 .card{background:rgba(255,255,255,.13);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:muncul .5s ease}
 @keyframes muncul{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 input{width:100%;padding:15px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:#111;font-size:15px;font-weight:600;outline:none;margin-top:11px}
 button{width:100%;padding:15px;border:none;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;margin-top:11px}button:active{transform:scale(.97)}
-.btn-pink{background:linear-gradient(135deg,#ff4d6d,#7c3aed);color:#fff;box-shadow:0 10px 25px rgba(255,77,109,.4)}
+.btn-pink{background:linear-gradient(135deg,#ff4d6d,#7c3aed);color:#fff}
 .btn-white{background:#fff;color:#111}.btn-green{background:#22c55e;color:#fff}.btn-red{background:#ef4444;color:#fff}
 .emoji-big{font-size:64px;text-align:center}.roomcode{font-size:38px;letter-spacing:8px;font-weight:900;text-align:center;background:#fff;color:#7c3aed;border-radius:18px;padding:14px;margin:12px 0}
 .progress{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,#ffd60a,#ff4d6d);transition:.5s}
@@ -24,22 +24,20 @@ button{width:100%;padding:15px;border:none;border-radius:16px;font-size:15px;fon
 .hidden{display:none}.center{text-align:center}
 .dadu-wrap{text-align:center;padding:10px 0}.dadu{font-size:110px;line-height:1;display:inline-block;cursor:pointer;filter:drop-shadow(0 15px 25px rgba(255,77,109,.5))}.dadu.bisa{animation:goyang 1s infinite}@keyframes goyang{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}.dadu.muter{animation:puter .12s infinite}@keyframes puter{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg)}}.dadu-hasil{font-size:14px;font-weight:800;background:#ffd60a;color:#111;display:inline-block;padding:8px 16px;border-radius:99px;margin-top:8px}
 .validasi-box{background:#fff;color:#111;border-radius:20px;padding:16px;margin-top:14px;text-align:center;animation:muncul .4s ease;border:3px solid #ffd60a}
-.kiss-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;animation:muncul .4s ease}
-.kiss-card{background:linear-gradient(160deg,#ff4d6d,#ff8fa3,#7c3aed);border-radius:28px;padding:26px;text-align:center;max-width:360px;width:100%;box-shadow:0 0 60px rgba(255,77,109,.6);border:3px solid #fff}
-.kiss-card.tutup{cursor:pointer;animation:goyang 1.2s infinite}
-.kiss-num{font-size:90px;font-weight:900;line-height:1;margin:10px 0;text-shadow:0 5px 20px rgba(0,0,0,.3)}
+.kiss-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+.kiss-card{background:linear-gradient(160deg,#ff4d6d,#ff8fa3,#7c3aed);border-radius:28px;padding:26px;text-align:center;max-width:360px;width:100%;box-shadow:0 0 60px rgba(255,77,109,.6);border:3px solid #fff;pointer-events:auto}
 </style></head><body><div class="wrap">
-<div class="top"><h1>BUCIN <span>DUEL</span> 💋</h1><p>Kocok dadu • Jawab • Kiss Card Beda Angka!</p></div>
-<div id="menu" class="card"><div class="emoji-big">💌</div><p class="center" style="font-weight:800;font-size:18px">Mulai Main Bareng Doi</p><input id="nama" placeholder="✨ Nama kamu..."><input id="kode" placeholder="🔑 Kode Room"><button class="btn-pink" onclick="buatRoom()">✨ BUAT ROOM BARU</button><button class="btn-white" onclick="joinRoom()">🎮 JOIN ROOM DOI</button></div>
-<div id="lobby" class="card hidden center"><div class="emoji-big">💖</div><p style="font-weight:800">Room Berhasil!</p><div class="roomcode" id="kodeTampil">-</div><p id="pemainList"></p><button class="btn-pink" onclick="mulaiGame()">🚀 MULAI DUEL!</button></div>
+<div class="top"><h1>DUEL <span>💋</span></h1><p>Kocok dadu, jawab, dan kartu kiss</p></div>
+<div id="menu" class="card"><div class="emoji-big">💌</div><p class="center" style="font-weight:800;font-size:18px">Mulai Main Berdua</p><input id="nama" placeholder="Nama kamu..."><input id="kode" placeholder="Kode Room"><button class="btn-pink" onclick="buatRoom()">Buat Room Baru</button><button class="btn-white" onclick="joinRoom()">Join Room</button></div>
+<div id="lobby" class="card hidden center"><div class="emoji-big">💖</div><p style="font-weight:800">Room Berhasil</p><div class="roomcode" id="kodeTampil">-</div><p id="pemainList"></p><button class="btn-pink" onclick="mulaiGame()">Mulai</button></div>
 <div id="game" class="card hidden">
 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span id="rondeTxt">RONDE 1/20</span><span id="giliranTxt" style="color:#ffd60a"></span></div><div class="progress"><div id="prog" style="width:5%"></div></div>
 <div class="vs"><div id="box1"><small id="nama1">P1</small><b id="skor1">0</b></div><div id="box2"><small id="nama2">P2</small><b id="skor2">0</b></div></div>
 <div id="areaDadu" class="dadu-wrap"><div id="dadu" class="dadu bisa" onclick="kocokDadu()">🎲</div><div id="daduInfo" style="font-weight:800;margin-top:6px"></div><div id="daduHasil" class="dadu-hasil hidden"></div></div>
 <div id="areaSoal" class="hidden"><div style="text-align:center"><span class="qcat" id="katTxt">KANGEN</span></div><div class="qtext" id="soalTxt">...</div><div id="pilihan"></div></div>
 <div id="areaValidasi" class="hidden"></div></div>
-<div id="hasil" class="card hidden center"><div class="emoji-big">🏆</div><h2 id="pemenang"></h2><p id="pesanHasil"></p><div class="vs"><div><small id="hNama1"></small><b id="hSkor1"></b></div><div><small id="hNama2"></small><b id="hSkor2"></b></div></div><button class="btn-pink" onclick="location.reload()">🔁 MAIN LAGI!</button></div>
-<div id="kissOverlay" class="kiss-overlay hidden"><div id="kissCard" class="kiss-card tutup" onclick="bukaKiss()"><div style="font-size:50px">💌</div><h2 style="margin:8px 0">KARTU JEBAKAN!</h2><p>Berdua dapet kartu! Klik buat buka...</p><div style="font-size:70px">🎴</div><p style="font-size:13px;opacity:.8">Ronde 5 • 10 • 15 • Angka dijamin BEDA!</p></div></div>
+<div id="hasil" class="card hidden center"><div class="emoji-big">🏆</div><h2 id="pemenang"></h2><p id="pesanHasil"></p><div class="vs"><div><small id="hNama1"></small><b id="hSkor1"></b></div><div><small id="hNama2"></small><b id="hSkor2"></b></div></div><button class="btn-pink" onclick="location.reload()">Main Lagi</button></div>
+<div id="kissOverlay" class="kiss-overlay hidden"><div id="kissCard" class="kiss-card"></div></div>
 </div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -49,42 +47,40 @@ const app=initializeApp(firebaseConfig); const db=getDatabase(app);
 let room="",saya="",sayaNo=1,data=null,sedangMuter=false;
 const DADU=["⚀","⚁","⚂","⚃","⚄","⚅"];
 const SOAL=[
-["KANGEN","Kalo kangen, lu biasanya ngapain? Nangis? Stalking? Atau chat 'lagi apa?' padahal cuma kangen?"],
-["CEMBURU","Doi jalan sama temen cewek/cowok, lu cemburu gak? Jujur 1-100!"],
-["TRUTH","Pernah gak pura-pura tidur padahal nungguin doi bales chat?"],
-["DARE","Kirim VN sekarang: 'Aku kangen banget, sini peluk jauh'"],
-["SIAPA LEBIH","Siapa yang lebih sering bilang 'kangen' duluan?"],
-["KANGEN","Kalo bisa teleport 10 detik ke doi, lu mau ngapain?"],
-["TRUTH","Apa hal kecil dari doi yang paling lu kangenin?"],
-["DARE","Video call doi sekarang, bilang 'aku kangen' sambil tatap mata 10 detik!"],
-["CEMBURU","Kalo doi bales chat lama, apa yang lu pikirin?"],
-["KANGEN","Lagu apa yang bikin lu keinget doi? Nyanyiin dikit!"],
-["SIAPA LEBIH","Siapa yang lebih sering nangis gara-gara kangen?"],
-["TRUTH","Pernah gak mimpiin doi terus bangun-bangun nangis?"],
-["DARE","Kirim foto terakhir di galeri lu ke doi, tanpa sensor!"],
-["KANGEN","Kalo LDR berakhir, hal pertama yang lu lakuin apa?"],
-["TRUTH","Pernah kepikiran 'capek LDR' gak? Jujur!"],
+["KANGEN","Kalau kangen, biasanya kamu ngapain?"],
+["CEMBURU","Dia jalan sama temen lain, kamu cemburu gak? Jujur 1-100."],
+["TRUTH","Pernah gak pura-pura tidur padahal nungguin chat dibalas?"],
+["DARE","Kirim VN sekarang: 'Aku kangen, sini peluk jauh'"],
+["SIAPA LEBIH","Siapa yang lebih sering bilang kangen duluan?"],
+["KANGEN","Kalau bisa teleport 10 detik ke dia, kamu mau ngapain?"],
+["TRUTH","Hal kecil apa dari dia yang paling kamu kangenin?"],
+["DARE","Video call dia sekarang, bilang 'aku kangen' sambil tatap mata 10 detik."],
+["CEMBURU","Kalau dia balas chat lama, apa yang kamu pikirin?"],
+["KANGEN","Lagu apa yang bikin kamu keinget dia?"],
+["SIAPA LEBIH","Siapa yang lebih sering nangis karena kangen?"],
+["TRUTH","Pernah gak mimpiin dia terus bangun-bangun nangis?"],
+["DARE","Kirim foto terakhir di galeri kamu ke dia."],
+["KANGEN","Kalau LDR berakhir, hal pertama yang kamu lakuin apa?"],
+["TRUTH","Pernah kepikiran capek LDR gak? Jujur."],
 ["SIAPA LEBIH","Siapa yang lebih posesif pas LDR?"],
-["DARE","Kirim chat: 'Sayang, aku mau nikah sama kamu, kapan kita ketemu?'"],
-["KANGEN","Seberapa kangen lu sekarang 1-100? Buktikan pake VN!"],
-["TRUTH","Apa yang bikin lu bertahan LDR sampe sekarang?"],
+["DARE","Kirim chat: 'Kapan kita ketemu?'"],
+["KANGEN","Seberapa kangen kamu sekarang 1-100? Buktikan pakai VN."],
+["TRUTH","Apa yang bikin kamu bertahan LDR sampai sekarang?"],
 ["DARE","Buat pantun LDR, harus ada kata 'jauh' dan 'kangen'"]
 ];
-window.buatRoom=async()=>{saya=document.getElementById('nama').value.trim(); if(!saya) return alert("Isi nama dulu!"); room=Math.random().toString(36).slice(2,6).toUpperCase(); sayaNo=1;
+window.buatRoom=async()=>{saya=document.getElementById('nama').value.trim(); if(!saya) return alert("Isi nama dulu"); room=Math.random().toString(36).slice(2,6).toUpperCase(); sayaNo=1;
 await set(ref(db,'rooms/'+room),{p1:saya,p2:"Menunggu...",s1:0,s2:0,ronde:0,status:"lobby",soal:0,giliran:1,lock:false,fase:"dadu",dadu:0,kissAngka:0,kissAngka2:0,kissDibuka:false,kissSelesai1:false,kissSelesai2:false});
 masukLobby(); listen();}
-window.joinRoom=async()=>{saya=document.getElementById('nama').value.trim(); if(!saya) return alert("Isi nama dulu!"); room=document.getElementById('kode').value.trim().toUpperCase(); if(!room) return alert("Isi kode!");
+window.joinRoom=async()=>{saya=document.getElementById('nama').value.trim(); if(!saya) return alert("Isi nama dulu"); room=document.getElementById('kode').value.trim().toUpperCase(); if(!room) return alert("Isi kode");
 await update(ref(db,'rooms/'+room),{p2:saya}); sayaNo=2; masukLobby(); listen();}
 function masukLobby(){document.getElementById('menu').classList.add('hidden');document.getElementById('lobby').classList.remove('hidden');document.getElementById('kodeTampil').innerText=room;}
 window.mulaiGame=async()=>{await update(ref(db,'rooms/'+room),{status:"main",ronde:1,soal:0,giliran:1,lock:false,fase:"dadu",dadu:0});}
 window.kocokDadu=async()=>{
   if(!data || data.giliran!==sayaNo || data.fase!=="dadu" || sedangMuter) return;
   sedangMuter=true; let daduEl=document.getElementById('dadu'); daduEl.classList.add('muter'); daduEl.classList.remove('bisa');
-  document.getElementById('daduInfo').innerText="Dadu lagi muter...";
+  document.getElementById('daduInfo').innerText="Dadu lagi diputar...";
   let interval=setInterval(()=>{daduEl.innerText=DADU[Math.floor(Math.random()*6)];},100);
-  if(navigator.vibrate) navigator.vibrate(80);
   setTimeout(async()=>{clearInterval(interval); sedangMuter=false; let hasil=Math.floor(Math.random()*6)+1; daduEl.classList.remove('muter'); daduEl.innerText=DADU[hasil-1];
-  if(navigator.vibrate) navigator.vibrate([100,50,100]);
   let soalIndex=(data.ronde*6+hasil)%SOAL.length;
   await update(ref(db,'rooms/'+room),{dadu:hasil,soal:soalIndex,fase:"jawab"});},1200);
 }
@@ -92,7 +88,7 @@ window.jawab=async(poin,label)=>{
   if(!data || data.giliran!==sayaNo || data.lock || data.fase!=="jawab") return;
   let q=SOAL[data.soal%SOAL.length];
   if(q[0]=="DARE"){
-    await update(ref(db,'rooms/'+room),{lock:true,fase:"validasi",lastJawab:saya+" ngaku udah lakuin: "+label,pendingPoin:poin});
+    await update(ref(db,'rooms/'+room),{lock:true,fase:"validasi",lastJawab:saya+" jawab: "+label,pendingPoin:poin});
   } else {
     await update(ref(db,'rooms/'+room),{lock:true});
     let s1=data.s1,s2=data.s2; if(sayaNo==1) s1+=poin; else s2+=poin;
@@ -102,9 +98,9 @@ window.jawab=async(poin,label)=>{
 }
 window.validasi=async(ok)=>{
   if(!data || data.fase!=="validasi") return;
-  if(data.giliran===sayaNo) return alert("Kamu yang ditantang! Doi yang nilai!");
+  if(data.giliran===sayaNo) return alert("Yang menilai harus lawan main.");
   let s1=data.s1,s2=data.s2; let poin=ok?data.pendingPoin:-5; if(data.giliran==1) s1+=poin; else s2+=poin;
-  await update(ref(db,'rooms/'+room),{s1,s2,lastJawab: ok?"✅ TANTANGAN BERHASIL! +"+poin:"❌ KETAUAN BOHONG! -5"});
+  await update(ref(db,'rooms/'+room),{s1,s2,lastJawab: ok?"Tantangan berhasil. +"+poin:"Belum dilakukan. -5"});
   setTimeout(()=>cekKissAtauLanjut(),1200);
 }
 async function cekKissAtauLanjut(){
@@ -116,8 +112,7 @@ async function cekKissAtauLanjut(){
   } else { lanjutRonde(); }
 }
 window.bukaKiss=async()=>{
-  if(!data || data.fase!=="kiss" || data.kissDibuka) return;
-  if(navigator.vibrate) navigator.vibrate([100,50,100,50,100]);
+  if(!data || data.fase!=="kiss") return;
   await update(ref(db,'rooms/'+room),{kissDibuka:true});
 }
 window.kissSelesai=async()=>{
@@ -131,20 +126,18 @@ async function lanjutRonde(){
   await update(ref(db,'rooms/'+room),{ronde:r,soal:0,giliran:data.giliran==1?2:1,lock:false,fase:"dadu",dadu:0,lastJawab:"",pendingPoin:0,kissAngka:0,kissAngka2:0,kissDibuka:false,kissSelesai1:false,kissSelesai2:false});
 }
 function listen(){onValue(ref(db,'rooms/'+room),(snap)=>{data=snap.val(); if(!data) return;
-document.getElementById('pemainList').innerText=(data.p1||"")+" 💔 "+(data.p2||"");
+document.getElementById('pemainList').innerText=(data.p1||"")+" - "+(data.p2||"");
 let overlay=document.getElementById('kissOverlay'); let kcard=document.getElementById('kissCard');
 if(data.fase=="kiss"){
   overlay.classList.remove('hidden');
   if(!data.kissDibuka){
-    kcard.className="kiss-card tutup"; kcard.onclick=()=>bukaKiss();
-    kcard.innerHTML=`<div style="font-size:50px">💌</div><h2 style="margin:8px 0">KARTU JEBAKAN!</h2><p>Buat BERDUA! Tapi angka nya BEDA!</p><div style="font-size:70px">🎴</div><p style="font-size:13px;opacity:.8">Klik kartu nya buat buka! Siapa yang dapet lebih banyak?</p>`;
+    kcard.innerHTML=`<div style="font-size:50px">💌</div><h2 style="margin:8px 0">Kartu Kiss</h2><p>Untuk berdua, angkanya beda.</p><div style="font-size:70px">🎴</div><button class="btn-white" onclick="bukaKiss()">Buka Kartu</button>`;
   } else {
-    kcard.className="kiss-card"; kcard.onclick=null;
     let udahSaya = sayaNo==1 ? data.kissSelesai1 : data.kissSelesai2;
     let udahDoi = sayaNo==1 ? data.kissSelesai2 : data.kissSelesai1;
     let angkaGua = sayaNo==1 ? data.kissAngka : data.kissAngka2;
     let angkaDoi = sayaNo==1 ? data.kissAngka2 : data.kissAngka;
-    kcard.innerHTML=`<div style="font-size:40px">💋💋💋</div><p style="font-weight:800;letter-spacing:1px">KARTU KISS BEDA ANGKA!</p><div style="display:flex;gap:10px;margin:12px 0"><div style="flex:1;background:#fff;color:#111;border-radius:16px;padding:12px"><div style="font-size:12px;opacity:.7">KAMU</div><div style="font-size:38px;font-weight:900">${angkaGua}x</div><div>💋</div></div><div style="flex:1;background:#ffd60a;color:#111;border-radius:16px;padding:12px"><div style="font-size:12px;opacity:.7">DOI</div><div style="font-size:38px;font-weight:900">${angkaDoi}x</div><div>💋</div></div></div><p><b>${data.p1}</b> kiss <b>${data.kissAngka}x</b> • <b>${data.p2}</b> kiss <b>${data.kissAngka2}x</b><br>Siapa yang dapet lebih banyak? Dia yang paling bucin!</p><p style="font-size:13px">✅ Kamu: ${udahSaya?"Udah kiss!":"Belum"}<br>✅ Doi: ${udahDoi?"Udah kiss!":"Belum"}</p>${udahSaya?"<p>⏳ Nunggu doi pencet udah...</p>":`<button class="btn-white" onclick="kissSelesai()">💋 UDAH KISS ${angkaGua}x!</button>`}<p style="font-size:12px;opacity:.8;margin-top:10px">Angka dijamin beda • Gak ada poin dikurangin 💖</p>`;
+    kcard.innerHTML=`<div style="font-size:40px">💋</div><p style="font-weight:800">Kartu Kiss</p><div style="display:flex;gap:10px;margin:12px 0"><div style="flex:1;background:#fff;color:#111;border-radius:16px;padding:12px"><div style="font-size:12px;opacity:.7">KAMU</div><div style="font-size:38px;font-weight:900">${angkaGua}x</div></div><div style="flex:1;background:#ffd60a;color:#111;border-radius:16px;padding:12px"><div style="font-size:12px;opacity:.7">PASANGAN</div><div style="font-size:38px;font-weight:900">${angkaDoi}x</div></div></div><p>${data.p1}: ${data.kissAngka}x &nbsp;•&nbsp; ${data.p2}: ${data.kissAngka2}x</p><p style="font-size:13px">Kamu: ${udahSaya?"Selesai":"Belum"}<br>Pasangan: ${udahDoi?"Selesai":"Belum"}</p>${udahSaya?"<p>Menunggu pasangan...</p>":`<button class="btn-white" onclick="kissSelesai()">Sudah Kiss ${angkaGua}x</button>`}`;
   }
 } else { overlay.classList.add('hidden'); }
 if(data.status=="main"){
@@ -160,26 +153,26 @@ if(data.status=="main"){
     document.getElementById('areaDadu').classList.remove('hidden');document.getElementById('areaSoal').classList.add('hidden');document.getElementById('areaValidasi').classList.add('hidden');
     if(data.dadu>0) daduEl.innerText=DADU[data.dadu-1]; else if(!sedangMuter) daduEl.innerText="🎲"; daduEl.style.fontSize="110px";
     daduEl.classList.toggle('bisa',isMyTurn);
-    document.getElementById('daduInfo').innerText=isMyTurn?"Giliran kamu! Klik dadu nya! 🎲":"⏳ "+giliranNama+" lagi kocok dadu...";
+    document.getElementById('daduInfo').innerText=isMyTurn?"Giliran kamu, klik dadu.":"Menunggu "+giliranNama+" kocok dadu...";
     document.getElementById('daduHasil').classList.add('hidden');
   } else if(data.fase=="jawab"){
     document.getElementById('areaDadu').classList.remove('hidden');document.getElementById('areaSoal').classList.remove('hidden');document.getElementById('areaValidasi').classList.add('hidden');
     daduEl.innerText=DADU[(data.dadu||1)-1]; daduEl.classList.remove('bisa','muter'); daduEl.style.fontSize="60px";
-    document.getElementById('daduInfo').innerText="Dadu: "+data.dadu+" • Soal keluar!";
-    let h=document.getElementById('daduHasil'); h.classList.remove('hidden'); h.innerText="🎲 Dapat "+data.dadu+"!";
+    document.getElementById('daduInfo').innerText="Dadu: "+data.dadu;
+    let h=document.getElementById('daduHasil'); h.classList.remove('hidden'); h.innerText="Dapat "+data.dadu;
     let q=SOAL[data.soal%SOAL.length]; let kat=document.getElementById('katTxt'); kat.innerText=q[0]; kat.className='qcat'+(q[0]=="DARE"?' dare':'');
     document.getElementById('soalTxt').innerText=data.lock&&data.lastJawab?data.lastJawab:q[1];
     let pil=document.getElementById('pilihan'); pil.innerHTML="";
-    let opts=q[0].includes("SIAPA")?[[data.p1,10],[data.p2,10],["Sama-sama! 🥰",5]]: q[0]=="DARE" ? [["🔥 SIAP! Lakuin sekarang!",15],["🙈 Gak berani...",0]] : [["😭 Jawab jujur!",10],["🥹 Baper parah!",15],["🙈 Gak berani jawab...",0]];
-    opts.forEach(o=>{let d=document.createElement('div'); d.className='opt'+(isMyTurn&&!data.lock?'':' disabled'); d.innerText='👉 '+o[0]; d.onclick=()=>jawab(o[1],o[0]); pil.appendChild(d);});
+    let opts=q[0].includes("SIAPA")?[[data.p1,10],[data.p2,10],["Sama-sama",5]]: q[0]=="DARE" ? [["Siap, lakukan sekarang",15],["Tidak berani",0]] : [["Jawab jujur",10],["Baper",15],["Tidak berani jawab",0]];
+    opts.forEach(o=>{let d=document.createElement('div'); d.className='opt'+(isMyTurn&&!data.lock?'':' disabled'); d.innerText=o[0]; d.onclick=()=>jawab(o[1],o[0]); pil.appendChild(d);});
   } else if(data.fase=="validasi"){
     document.getElementById('areaSoal').classList.add('hidden');
     let q=SOAL[data.soal%SOAL.length]; let v=document.getElementById('areaValidasi'); v.classList.remove('hidden');
-    if(isMyTurn){ v.innerHTML=`<div class="validasi-box"><h3>⏳ Tunggu doi nilai kamu!</h3><p>${data.lastJawab}</p><p>Doi lagi ngecek...</p><div style="font-size:40px">👀</div></div>`; }
-    else { v.innerHTML=`<div class="validasi-box"><h3>⚖️ KAMU JADI HAKIM!</h3><p><b>${giliranNama}</b> ngaku udah lakuin:</p><p style="font-weight:800">"${q[1]}"</p><button class="btn-green" onclick="validasi(true)">✅ UDAH DILAKUIN! +${data.pendingPoin}</button><button class="btn-red" onclick="validasi(false)">❌ BELUM! BOHONG! -5</button></div>`; }
+    if(isMyTurn){ v.innerHTML=`<div class="validasi-box"><h3>Menunggu penilaian</h3><p>${data.lastJawab}</p></div>`; }
+    else { v.innerHTML=`<div class="validasi-box"><h3>Kamu jadi penilai</h3><p><b>${giliranNama}</b> bilang sudah melakukan:</p><p style="font-weight:800">"${q[1]}"</p><button class="btn-green" onclick="validasi(true)">Sudah Dilakukan +${data.pendingPoin}</button><button class="btn-red" onclick="validasi(false)">Belum -5</button></div>`; }
   }
 }
 if(data.status=="selesai"){document.getElementById('game').classList.add('hidden');document.getElementById('hasil').classList.remove('hidden');
-let menang=data.s1>=data.s2?data.p1:data.p2; document.getElementById('pemenang').innerText="🏆 "+menang+" PALING KANGEN!";
-document.getElementById('pesanHasil').innerText="Yang kalah wajib VC 1 jam full!";document.getElementById('hNama1').innerText=data.p1;document.getElementById('hNama2').innerText=data.p2;document.getElementById('hSkor1').innerText=data.s1;document.getElementById('hSkor2').innerText=data.s2;}});}
+let menang=data.s1>=data.s2?data.p1:data.p2; document.getElementById('pemenang').innerText=menang+" Menang";
+document.getElementById('pesanHasil').innerText="Yang kalah wajib VC 1 jam.";document.getElementById('hNama1').innerText=data.p1;document.getElementById('hNama2').innerText=data.p2;document.getElementById('hSkor1').innerText=data.s1;document.getElementById('hSkor2').innerText=data.s2;}});}
 </script></body></html>
